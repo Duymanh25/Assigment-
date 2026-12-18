@@ -3,7 +3,7 @@
 
 - Mỗi shot: ảnh 4K → clip 1080p 30 fps, zoom chậm (vào/ra xen kẽ) cho có chuyển động.
 - Nối các clip, ghép giọng đọc (chuẩn hóa âm lượng), cháy phụ đề, mờ dần đầu/cuối.
-- Nếu có footage/<mã shot>.mp4 (quay màn hình thật), dùng video đó thay cho hình minh họa.
+- Nếu có footage/<mã shot>.mp4 (quay màn hình thật) hoặc .png/.jpg (ảnh chụp thật), dùng nó thay cho hình minh họa.
 Kết quả: claude-tu-con-so-0_ban-dung.mp4 (trong thư mục video/)
 """
 import json, subprocess
@@ -31,12 +31,21 @@ def clip(k, s):
         run(['ffmpeg', '-v', 'error', '-y', '-i', str(real), '-an', '-frames:v', str(n), '-vf', vf,
              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', str(dst)])
         return dst
+    src, pre = OUT / 'frames' / f"{s['id']}.png", ''
+    for ext in ('png', 'jpg'):
+        img = ROOT / 'footage' / f"{s['id']}.{ext}"
+        if img.exists():   # ảnh chụp thật thay cho hình minh họa
+            src = img
+            pre = "scale=3840:2160:force_original_aspect_ratio=decrease,pad=3840:2160:(ow-iw)/2:(oh-ih)/2:color=white,"
+            break
+    if dst.exists() and dst.stat().st_mtime > max(src.stat().st_mtime, (OUT / 'timing.json').stat().st_mtime):
+        return dst         # clip còn mới, không cần dựng lại
     zin = k % 2 == 0
     amt = 0.06 if s['v'] == 'card' or s['kind'] in ('GFX', 'TXT') else 0.04
     z = f"1+{amt}*on/{n}" if zin else f"{1 + amt}-{amt}*on/{n}"
-    vf = (f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps={FPS},"
+    vf = (pre + f"zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1920x1080:fps={FPS},"
           "format=yuv420p")
-    run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-i', str(OUT / 'frames' / f"{s['id']}.png"),
+    run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(FPS), '-i', str(src),
          '-frames:v', str(n), '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', str(dst)])
     return dst
 

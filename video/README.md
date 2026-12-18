@@ -10,14 +10,14 @@ giọng đọc AI tiếng Việt, phụ đề khớp từng câu, hình minh h�
 | Phần | Trạng thái |
 |---|---|
 | Giọng đọc AI (ElevenLabs, giọng "Daiel Youngviet") | Có cho phân đoạn **1, 2, 3, 4, 12**. Các phân đoạn **5–11, 13, 14** bị ElevenLabs từ chối: tài khoản miễn phí bị khóa ("Free Tier access has been disabled"). Trong video, các đoạn này có phụ đề màu vàng và nhãn **CHỜ LỒNG TIẾNG**, giữ đúng độ dài dự kiến. |
-| Hình | Hình minh họa giao diện (vẽ lại từ storyboard), **không phải ảnh chụp thật** của claude.ai. Cảnh người dẫn (MC) đã thay bằng thẻ chữ. |
+| Hình | **Ảnh chụp thật:** shot 3.1 và 3.2, trang đăng nhập claude.ai tiếng Việt (chụp ngày 18/12/2026, `footage/3.1.png`, `footage/3.2.png`). Các shot còn lại vẫn là hình minh họa vẽ lại từ storyboard, **không phải ảnh chụp thật**. Cảnh người dẫn (MC) đã thay bằng thẻ chữ. |
 | Quay màn hình thật | Chưa có. Máy tính nối qua Remote Control không mở thư mục cho phiên đám mây, và claude.ai bị chặn từ máy chủ dựng. |
 | Nhạc nền, SFX | Chưa có. |
 
 ## Thay hình minh họa bằng video quay thật
 
 1. Quay màn hình theo danh sách bên dưới (1920×1080 trở lên, quay ở chế độ sáng, ẩn thông tin cá nhân).
-2. Đặt tên file đúng mã shot rồi bỏ vào `footage/`, ví dụ `footage/4.3.mp4`.
+2. Đặt tên file đúng mã shot rồi bỏ vào `footage/`, ví dụ `footage/4.3.mp4`. Ảnh chụp màn hình (`.png`/`.jpg`) cũng được, bộ dựng sẽ thêm zoom chậm.
 3. Dựng lại: `bash build/build.sh`. Video thật dài hơn shot thì bị cắt; ngắn hơn thì giữ khung cuối.
 
 ## Thêm giọng còn thiếu
