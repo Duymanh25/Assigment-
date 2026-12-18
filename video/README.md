@@ -10,7 +10,7 @@ giọng đọc AI tiếng Việt, phụ đề khớp từng câu, hình minh h�
 | Phần | Trạng thái |
 |---|---|
 | Giọng đọc AI (ElevenLabs, giọng "Daiel Youngviet") | Có cho phân đoạn **1, 2, 3, 4, 12**. Các phân đoạn **5–11, 13, 14** bị ElevenLabs từ chối: tài khoản miễn phí bị khóa ("Free Tier access has been disabled"). Trong video, các đoạn này có phụ đề màu vàng và nhãn **CHỜ LỒNG TIẾNG**, giữ đúng độ dài dự kiến. |
-| Hình | **Ảnh chụp thật:** shot 3.1 và 3.2, trang đăng nhập claude.ai tiếng Việt (chụp ngày 18/12/2026, `footage/3.1.png`, `footage/3.2.png`). Các shot còn lại vẫn là hình minh họa vẽ lại từ storyboard, **không phải ảnh chụp thật**. Cảnh người dẫn (MC) đã thay bằng thẻ chữ. |
+| Hình | **Ảnh chụp thật** (chụp ngày 18/12/2026, nằm trong `footage/`): 3.1 và 3.2 trang đăng nhập claude.ai tiếng Việt; 3.3 bảng giá claude.com/pricing; 9.1 trang Claude trên Cửa hàng Chrome (đã che hộp quảng cáo Gemini của trình duyệt); 10.1 trang tải ứng dụng claude.com/download. Các shot còn lại vẫn là hình minh họa vẽ lại từ storyboard, **không phải ảnh chụp thật**: giao diện sau khi đăng nhập chỉ chụp được trên máy của bạn. Cảnh người dẫn (MC) đã thay bằng thẻ chữ. |
 | Quay màn hình thật | Chưa có. Máy tính nối qua Remote Control không mở thư mục cho phiên đám mây, và claude.ai bị chặn từ máy chủ dựng. |
 | Nhạc nền, SFX | Chưa có. |
 
